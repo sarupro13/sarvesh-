@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tap Challenge 🎯</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    background: #111;
+    color: white;
+  }
+  #game {
+    margin-top: 50px;
+  }
+  #btn {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    background: lime;
+  }
+  video {
+    display: none;
+    width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<h1>🔥 Tap Challenge 🔥</h1>
+<p>Tap the button as fast as you can!</p>
+
+<div id="game">
+  <button id="btn">Tap Me!</button>
+  <p>Score: <span id="score">0</span></p>
+</div>
+
+<video id="rickroll" controls>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<script>
+let score = 0;
+let started = false;
+
+document.getElementById("btn").onclick = () => {
+  score++;
+  document.getElementById("score").innerText = score;
+
+  if (!started) {
+    started = true;
+
+    // After 5 seconds → RICKROLL
+    setTimeout(() => {
+      document.getElementById("game").style.display = "none";
+      let vid = document.getElementById("rickroll");
+      vid.style.display = "block";
+      vid.play();
+    }, 5000);
+  }
+};
+</script>
+
+</body>
+</html>
